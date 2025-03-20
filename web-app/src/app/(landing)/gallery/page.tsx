@@ -1,12 +1,11 @@
 import { Metadata } from "next";
-import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-import AgentCard from "@/components/agent-card";
+import { Agents, AgentsNotAvailable } from "@/components/agents";
 import { AgentDTO } from "@/lib/db/dto/AgentDTO";
 import { getCachedAgents } from "@/lib/db/services/agent.service";
 
-import { FeaturedAgent } from "./featured-agent";
+import { FeaturedAgent } from "./components/featured-agent";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Landing.Gallery.Metadata");
@@ -17,54 +16,21 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function EmptyGallery() {
-  const t = useTranslations("Landing.Gallery");
-
-  return (
-    <div className="container mx-auto px-4 pt-4 pb-8">
-      <div className="flex h-[50vh] items-center justify-center">
-        <p className="text-muted-foreground text-lg">
-          {t("noAgentsAvailable")}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default async function GalleryPage() {
   const agents: AgentDTO[] = await getCachedAgents();
 
   if (!agents.length) {
-    return <EmptyGallery />;
+    return <AgentsNotAvailable />;
   }
 
   return (
     <div className="container mx-auto px-4 pt-4 pb-8">
       <div className="space-y-12">
         {/* Featured Agent Section */}
-        <FeaturedAgent
-          id={agents[0].id}
-          name={agents[0].name}
-          description={agents[0].description ?? ""}
-          image={agents[0].image}
-          tags={agents[0].tags}
-        />
+        <FeaturedAgent agent={agents[0]} />
 
         {/* Agent Cards Grid */}
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {agents.map((agent) => (
-            <AgentCard
-              key={agent.id}
-              id={agent.id}
-              name={agent.name}
-              description={agent.description}
-              averageStars={agent.averageStars}
-              image={agent.image}
-              price={agent.credits}
-              tags={agent.tags}
-            />
-          ))}
-        </div>
+        <Agents agents={agents} />
       </div>
     </div>
   );
