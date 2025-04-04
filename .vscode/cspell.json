@@ -1,0 +1,12 @@
+{
+  "version": "0.2",
+  "language": "en, lorem",
+  "words": ["masumi", "sokosumi", "kodosumi"],
+  "ignorePaths": [
+    "node_modules",
+    ".git",
+    "package.json",
+    "pnpm-lock.yaml",
+    ".github/**/"
+  ]
+}
