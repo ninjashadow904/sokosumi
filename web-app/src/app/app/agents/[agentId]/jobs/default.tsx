@@ -5,11 +5,11 @@ import { getMyJobsByAgentId } from "@/lib/services";
 
 import JobsTable from "./components/jobs-table";
 
-interface JobDefaultPageProps {
+interface JobsPageProps {
   params: Promise<{ agentId: string }>;
 }
 
-export default async function JobDefaultPage({ params }: JobDefaultPageProps) {
+export default async function JobsPage({ params }: JobsPageProps) {
   const { agentId } = await params;
   const agent = await getAgentById(agentId);
   if (!agent) {
